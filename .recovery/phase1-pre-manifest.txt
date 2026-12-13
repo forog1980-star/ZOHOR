@@ -1,0 +1,31 @@
+=== ZOHOR Phase 1 Pre-Change Recovery Manifest ===
+Sun Dec 13 09:35:10 AM UTC 2026
+--- File Sizes (bytes) & SHA-256 ---
+ce81120a744e4a591a80cabcac0f31373e34598ebc6e264798ba238f7503b11a  index.html
+eef286e56b9aeff4edc0221fd2ee252874fd1d8e5ea79e83c3c04026ba55b5b2  metadata.json
+26753d3d5863cc8285d5ae26507f492ff9476602b293abbc71aa8f3c61006137  src/App.tsx
+42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8  src/index.css
+30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3  src/main.tsx
+1dde28eccd794865b44b8aa7918594f5eff1371e33238c9a3f94c713a1e4fe6e  package.json
+cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a  tsconfig.json
+5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d  vite.config.ts
+--- Byte Counts ---
+ 670 index.html
+ 139 metadata.json
+ 116 src/App.tsx
+  23 src/index.css
+ 159 src/main.tsx
+ 887 package.json
+ 561 tsconfig.json
+1476 vite.config.ts
+4031 total
+--- Line Counts ---
+  18 index.html
+   6 metadata.json
+   8 src/App.tsx
+   1 src/index.css
+   5 src/main.tsx
+  36 package.json
+  28 tsconfig.json
+  44 vite.config.ts
+ 146 total

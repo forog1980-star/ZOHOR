@@ -1,0 +1,46 @@
+=== Phase 3 Post-Change Manifest (2026-12-13T11:29:06Z) ===
+--- Modified Existing File ---
+1557 src/admin/AdminApp.tsx
+91bff200b80d92974966923d1ac53eb715b3853d086873855670e7434e94fa2b  src/admin/AdminApp.tsx
+--- New Files in src/admin/banners/ ---
+    3678  15384d61584d6c8a63e681bfae16f1d3f46a51921f03c4e5cef8866b8833cb37  src/admin/banners/components/BannerConfirmDialog.tsx
+    5039  d534fa5171849b417594b29fe3b18efa758c86eb8fbb9a50e2de8e3b62efaca2  src/admin/banners/components/BannerFilters.tsx
+   21346  23b46461ceae60be4fcecb570b63e09956106f03013de568001c2e1171fb2767  src/admin/banners/components/BannerForm.tsx
+    9387  82eb0ea15d5517aab9a51a04627b1deebccc150044d12113836bfd2311e572f7  src/admin/banners/components/BannerImageFields.tsx
+   25208  f37e6185f49b8912295343123fdd325028b26b763182364bab6df5852d84d8ca  src/admin/banners/components/BannerList.tsx
+    9906  bb878723f1ec064c4196b735c7afdff2108c0f93a5213dc08fab894919d43c0f  src/admin/banners/components/BannerPreview.tsx
+    5253  b6a6a024ddf1d0bad6425981202c64fd13911cfe548627b35502298ff9213cea  src/admin/banners/components/BannerScheduleFields.tsx
+     567  37e56fe8bb281f76d721a025cf0756a4b8b0140d8185a9dedf55be815352bbdc  src/admin/banners/components/BannerStatusBadge.tsx
+    6494  e83bd3fb7a941176748aa5569fd30d3886d5080e2810e67fbbcce77455a90458  src/admin/banners/metadata.ts
+   22848  eae3b3362ecc8ce6a55f0e2ef9ab264598927ddc55d06c6a0dbecad8bc1f1faa  src/admin/banners/pages/BannerManagementPage.tsx
+    8003  5aa640cf5177188c91722b53f7d46e336a22b39a77220ad8236bf4184a155c14  src/admin/banners/sampleBannerData.ts
+    1435  8482e067dc851e62626903bc1e5dc325ab8e0e276e47bc30ab72f127feb525b0  src/admin/banners/types.ts
+--- Protected Files Integrity Check ---
+1dde28eccd794865b44b8aa7918594f5eff1371e33238c9a3f94c713a1e4fe6e  package.json
+5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d  vite.config.ts
+cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a  tsconfig.json
+30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3  src/main.tsx
+c1ee78411e5d44ea6d60a99f8b964ccf8267523d842f73e5ae468bd14b0ca0c6  index.html
+c915a39e4c100729e117c94162994e5f44c751f3877e1168f72273d294a9a90c  metadata.json
+25c8c26c5c9394972ebef4bb59bf3d55b5fce7e4941f2281e66a29e05a44e049  src/App.tsx
+2a860bc8a0154f65402d35676a86ffef11d3bd5928eb951224a260b1577146ea  src/index.css
+ecac78302c5307b40372784ba8a41960f6788a105b3cf27e80efea1ed4b04850  src/admin/pages/DashboardPage.tsx
+c806aac0d302eca903b95cba548f78500e02ff1508edb3e480518ea8855630fb  src/admin/content/pages/ContentManagementPage.tsx
+--- Backup Archive Verification ---
+src/admin/AdminApp.tsx
+src/admin/banners/
+src/admin/banners/components/
+src/admin/banners/components/BannerConfirmDialog.tsx
+src/admin/banners/components/BannerFilters.tsx
+src/admin/banners/components/BannerForm.tsx
+src/admin/banners/components/BannerImageFields.tsx
+src/admin/banners/components/BannerList.tsx
+src/admin/banners/components/BannerPreview.tsx
+src/admin/banners/components/BannerScheduleFields.tsx
+src/admin/banners/components/BannerStatusBadge.tsx
+src/admin/banners/metadata.ts
+src/admin/banners/pages/
+src/admin/banners/pages/BannerManagementPage.tsx
+src/admin/banners/sampleBannerData.ts
+src/admin/banners/types.ts
+2923c8ab7e628d2ea5dc09d8c46398413eda3df32fa1de4531cd86d11e9c1dc3  .recovery/phase3-post-backup.tar.gz

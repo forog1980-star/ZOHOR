@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "پنل مدیریت ZOHOR",
+  "description": "چارچوب پنل مدیریت و داشبورد دانش‌نامه پژوهشی مهدویت و ظهور (ZOHOR)",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

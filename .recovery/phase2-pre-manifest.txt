@@ -1,0 +1,21 @@
+=== ZOHOR Phase 2 Pre-Change Recovery Manifest ===
+Sun Dec 13 10:29:56 AM UTC 2026
+--- SHA-256 ---
+6e7609bf2b0f3748a1a49522f315ef54cd07f5d7777e3903e011ffb5b4be41f7  src/admin/AdminApp.tsx
+910d3007970f761e604066f7a1d0e0f5df8f268e71a1e385901639f7eb75507a  src/index.css
+1dde28eccd794865b44b8aa7918594f5eff1371e33238c9a3f94c713a1e4fe6e  package.json
+5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d  vite.config.ts
+cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a  tsconfig.json
+ecac78302c5307b40372784ba8a41960f6788a105b3cf27e80efea1ed4b04850  src/admin/pages/DashboardPage.tsx
+--- Byte Counts ---
+ 1254 src/admin/AdminApp.tsx
+ 2848 src/index.css
+  887 package.json
+ 1476 vite.config.ts
+  561 tsconfig.json
+ 3132 src/admin/pages/DashboardPage.tsx
+10158 total
+--- Line Counts ---
+  39 src/admin/AdminApp.tsx
+  99 src/index.css
+ 138 total

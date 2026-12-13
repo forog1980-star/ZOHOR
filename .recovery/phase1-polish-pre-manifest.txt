@@ -1,0 +1,25 @@
+=== ZOHOR Phase 1 Visual Polish Pre-Change Manifest ===
+Sun Dec 13 09:59:25 AM UTC 2026
+--- SHA-256 ---
+80c976d0fb80d380127f518f4d8b8674ef281d5561f0a2cb231f21834e6313f7  src/admin/components/StatCard.tsx
+cd368aca3698cbeacdcf35a272f248af44c8c21b58ee44cf3f5a2d58191c46ed  src/admin/components/QuickActions.tsx
+6da9a2742971b86838652749e17457b761a7b25d16b535ce2e3a7dc61a7ac4f6  src/admin/components/AdminSidebar.tsx
+d8db63941a889f72c43853b87088c585b71620edb04229487d134ee6989bbef3  src/admin/components/ContentStatusSummary.tsx
+b319cc95404e145dc9e3228eabc7916f0b78867f6a1db4b42a407cf417c71c8d  src/admin/components/ActivityList.tsx
+e5d344f9665a86cce27ef54cdb45a1d0fce2a2cd674ec094447a63bc9c74f7ef  src/admin/pages/DashboardPage.tsx
+--- Byte Counts ---
+ 2197 src/admin/components/StatCard.tsx
+ 3168 src/admin/components/QuickActions.tsx
+ 8084 src/admin/components/AdminSidebar.tsx
+ 2992 src/admin/components/ContentStatusSummary.tsx
+ 1779 src/admin/components/ActivityList.tsx
+ 3130 src/admin/pages/DashboardPage.tsx
+21350 total
+--- Line Counts ---
+   61 src/admin/components/StatCard.tsx
+   91 src/admin/components/QuickActions.tsx
+  216 src/admin/components/AdminSidebar.tsx
+   88 src/admin/components/ContentStatusSummary.tsx
+   52 src/admin/components/ActivityList.tsx
+   84 src/admin/pages/DashboardPage.tsx
+  592 total

@@ -1,0 +1,23 @@
+=== ZOHOR Phase 3 Pre-Change Recovery Manifest ===
+Sun Dec 13 11:10:44 AM UTC 2026
+--- Target & Protected Files SHA-256 ---
+68fe797ec94b7562e57f9ec4bed145e42e37d36d63576375cf1ffded2e3772ab  src/admin/AdminApp.tsx
+2a860bc8a0154f65402d35676a86ffef11d3bd5928eb951224a260b1577146ea  src/index.css
+1dde28eccd794865b44b8aa7918594f5eff1371e33238c9a3f94c713a1e4fe6e  package.json
+5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d  vite.config.ts
+cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a  tsconfig.json
+30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3  src/main.tsx
+c1ee78411e5d44ea6d60a99f8b964ccf8267523d842f73e5ae468bd14b0ca0c6  index.html
+c915a39e4c100729e117c94162994e5f44c751f3877e1168f72273d294a9a90c  metadata.json
+25c8c26c5c9394972ebef4bb59bf3d55b5fce7e4941f2281e66a29e05a44e049  src/App.tsx
+ecac78302c5307b40372784ba8a41960f6788a105b3cf27e80efea1ed4b04850  src/admin/pages/DashboardPage.tsx
+c806aac0d302eca903b95cba548f78500e02ff1508edb3e480518ea8855630fb  src/admin/content/pages/ContentManagementPage.tsx
+--- Byte Counts ---
+1407 src/admin/AdminApp.tsx
+2997 src/index.css
+ 887 package.json
+1476 vite.config.ts
+ 561 tsconfig.json
+7328 total
+--- Line Counts ---
+42 src/admin/AdminApp.tsx
