@@ -1,0 +1,33 @@
+=== ZOHOR Phase 4 Pre-Change Recovery Manifest ===
+Sun Dec 13 11:38:38 AM UTC 2026
+--- Target & Key Admin Files SHA-256 & Byte Counts ---
+    1557  91bff200b80d92974966923d1ac53eb715b3853d086873855670e7434e94fa2b  src/admin/AdminApp.tsx
+    1350  55668f1195237bc64570c7cec3d01b61366e046111cd9b64ce8377de847a669f  src/admin/types/admin.ts
+    8692  71d4c2d274a65a4c5c5196e935cda1df2e6e321da6ec34ed7fe29220bb53b096  src/admin/i18n/fa.ts
+    5300  66ce2e95b54f33ca9e5646ad5aa2e3fb6bd14ae43a8063ce358b7b6c2910295c  src/admin/components/AdminLayout.tsx
+    7476  6d5c7682324579b7598e58bbab3a5746db18497cf4c17fdac379adcb152dfe6e  src/admin/components/AdminSidebar.tsx
+    5138  dae2dfcb27c6afcdc6950163cb0aceb8c5814307a84c04aae2d55b5ac59c169f  src/admin/components/AdminTopbar.tsx
+--- Protected Files SHA-256 & Byte Counts ---
+     887  1dde28eccd794865b44b8aa7918594f5eff1371e33238c9a3f94c713a1e4fe6e  package.json
+    1476  5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d  vite.config.ts
+     561  cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a  tsconfig.json
+     159  30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3  src/main.tsx
+    1312  c1ee78411e5d44ea6d60a99f8b964ccf8267523d842f73e5ae468bd14b0ca0c6  index.html
+     280  c915a39e4c100729e117c94162994e5f44c751f3877e1168f72273d294a9a90c  metadata.json
+     163  25c8c26c5c9394972ebef4bb59bf3d55b5fce7e4941f2281e66a29e05a44e049  src/App.tsx
+    2997  2a860bc8a0154f65402d35676a86ffef11d3bd5928eb951224a260b1577146ea  src/index.css
+    3132  ecac78302c5307b40372784ba8a41960f6788a105b3cf27e80efea1ed4b04850  src/admin/pages/DashboardPage.tsx
+    8513  c806aac0d302eca903b95cba548f78500e02ff1508edb3e480518ea8855630fb  src/admin/content/pages/ContentManagementPage.tsx
+   22848  eae3b3362ecc8ce6a55f0e2ef9ab264598927ddc55d06c6a0dbecad8bc1f1faa  src/admin/banners/pages/BannerManagementPage.tsx
+--- Archive Contents & SHA-256 ---
+package.json
+src/admin/AdminApp.tsx
+src/admin/components/AdminLayout.tsx
+src/admin/components/AdminSidebar.tsx
+src/admin/components/AdminTopbar.tsx
+src/admin/i18n/fa.ts
+src/admin/types/admin.ts
+src/index.css
+tsconfig.json
+vite.config.ts
+e6fc38e0b3f9793635802fec73387860ccb8da7c8fa5f1cf920471cd95040b55  .recovery/phase4-pre-backup.tar.gz

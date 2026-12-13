@@ -1,0 +1,54 @@
+=== ZOHOR Phase 4 Post-Change Recovery Manifest ===
+Sun Dec 13 11:47:30 AM UTC 2026
+--- Modified Existing File ---
+    2762  8856cde26f93a9166f6682852ae1395c930b2c44b5df730c82b27db32979cf66  src/admin/AdminApp.tsx
+--- New Files in src/admin/interactions/ ---
+   18131  28c1a9a31436bf6666cffc56d0db4d06aac869c87251b7a068937ba652f9018c  src/admin/interactions/components/CommentThread.tsx
+   14795  814b2c0d18ccac9d539e385ae7eefd2766e4ff3c71f9e5655091997b29fb9253  src/admin/interactions/components/InteractionDetailView.tsx
+   13350  8eda4d61772408702969d32699f64bf3f3cc730386837f7ddc359b8be3ef7cc5  src/admin/interactions/components/InteractionFilters.tsx
+   28058  cf877b4d3660fdeb944069295237f72bca1bedc964ff286b5cd24ce9adbea480  src/admin/interactions/components/InteractionList.tsx
+    2559  bf7d2a854c42e598044867dd89428db9e0c43882fcfc6b49232be560a90e9f17  src/admin/interactions/components/InteractionStatusBadge.tsx
+    6021  a732ba29e004615ba343bf29012c6e66d6f97444120a06c69c4023463b367e0f  src/admin/interactions/components/InteractionTabs.tsx
+    5475  286412c15a26ec39b207eb37fc65f2b9aec55e6d76ed6e0ebc6f2173943a8c6c  src/admin/interactions/components/ModerationDialog.tsx
+   13594  12e7714533ee7623a507cdec7a0e734a5b1c58909df1a758bc7fcea3a4b4b28c  src/admin/interactions/components/OfficialReplyForm.tsx
+    6995  105ee2d71c7178c88cf439c8729a15ea70b28ce157bce56cf3b2324de5136a3f  src/admin/interactions/components/QuestionForm.tsx
+    8290  092c48117ce9d88f3d5034716939cfd1c4bb83433514e4e1c238fad12e5e8f72  src/admin/interactions/metadata.ts
+   33503  e4f2eeef1f446941746719bf12f8c22cdf321c70d9198e30b721c9bb0ce90e21  src/admin/interactions/pages/InteractionManagementPage.tsx
+   18432  5b5c7ba27be6046da8880df5e3de8f0cfe86638b5a24c1ca97831b1bc509cb3f  src/admin/interactions/sampleInteractionData.ts
+    2883  54cf270805e531c29392af26aed11b110d3082683fb4aad4b606b5ec07b83d83  src/admin/interactions/types.ts
+--- Protected Files Integrity Check ---
+     887  1dde28eccd794865b44b8aa7918594f5eff1371e33238c9a3f94c713a1e4fe6e  package.json
+    1476  5c317b39e41ca016ab32286f970e72d6a20a8df2f7db81ac61e661a7d3e4760d  vite.config.ts
+     561  cbc914147cc208c35cb5f6d405f0f0bc3c1c76ae76bf45bbc4f588b924492d2a  tsconfig.json
+     159  30d02ee59cb6576973dea4368093b2dcae692a40668f288fdbc66a114873fcd3  src/main.tsx
+    1312  c1ee78411e5d44ea6d60a99f8b964ccf8267523d842f73e5ae468bd14b0ca0c6  index.html
+     280  c915a39e4c100729e117c94162994e5f44c751f3877e1168f72273d294a9a90c  metadata.json
+     163  25c8c26c5c9394972ebef4bb59bf3d55b5fce7e4941f2281e66a29e05a44e049  src/App.tsx
+    2997  2a860bc8a0154f65402d35676a86ffef11d3bd5928eb951224a260b1577146ea  src/index.css
+    1350  55668f1195237bc64570c7cec3d01b61366e046111cd9b64ce8377de847a669f  src/admin/types/admin.ts
+    8692  71d4c2d274a65a4c5c5196e935cda1df2e6e321da6ec34ed7fe29220bb53b096  src/admin/i18n/fa.ts
+    5300  66ce2e95b54f33ca9e5646ad5aa2e3fb6bd14ae43a8063ce358b7b6c2910295c  src/admin/components/AdminLayout.tsx
+    7476  6d5c7682324579b7598e58bbab3a5746db18497cf4c17fdac379adcb152dfe6e  src/admin/components/AdminSidebar.tsx
+    5138  dae2dfcb27c6afcdc6950163cb0aceb8c5814307a84c04aae2d55b5ac59c169f  src/admin/components/AdminTopbar.tsx
+    3132  ecac78302c5307b40372784ba8a41960f6788a105b3cf27e80efea1ed4b04850  src/admin/pages/DashboardPage.tsx
+    8513  c806aac0d302eca903b95cba548f78500e02ff1508edb3e480518ea8855630fb  src/admin/content/pages/ContentManagementPage.tsx
+   22848  eae3b3362ecc8ce6a55f0e2ef9ab264598927ddc55d06c6a0dbecad8bc1f1faa  src/admin/banners/pages/BannerManagementPage.tsx
+--- Archive Verification ---
+src/admin/AdminApp.tsx
+src/admin/interactions/
+src/admin/interactions/components/
+src/admin/interactions/components/CommentThread.tsx
+src/admin/interactions/components/InteractionDetailView.tsx
+src/admin/interactions/components/InteractionFilters.tsx
+src/admin/interactions/components/InteractionList.tsx
+src/admin/interactions/components/InteractionStatusBadge.tsx
+src/admin/interactions/components/InteractionTabs.tsx
+src/admin/interactions/components/ModerationDialog.tsx
+src/admin/interactions/components/OfficialReplyForm.tsx
+src/admin/interactions/components/QuestionForm.tsx
+src/admin/interactions/metadata.ts
+src/admin/interactions/pages/
+src/admin/interactions/pages/InteractionManagementPage.tsx
+src/admin/interactions/sampleInteractionData.ts
+src/admin/interactions/types.ts
+46013c54dd536ebed403f6b41466ed8f52125b20fdeea5bca8d8c4a60fa84044  .recovery/phase4-post-backup.tar.gz

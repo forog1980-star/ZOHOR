@@ -4,8 +4,13 @@ export type TextDirection = 'rtl' | 'ltr';
 export type AdminRouteId =
   | 'dashboard'
   | 'content'
+  | 'topics'
+  | 'sources'
+  | 'media'
   | 'banners'
   | 'comments'
+  | 'users'
+  | 'research_workflow'
   | 'settings';
 
 export type ContentWorkflowStatus =
