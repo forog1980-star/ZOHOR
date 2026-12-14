@@ -1,47 +1,51 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { ShieldAlert } from 'lucide-react';
-import { BannerManagementPage } from './banners/pages/BannerManagementPage';
 import { AdminLayout } from './components/AdminLayout';
-import { SectionPlaceholderPage } from './components/SectionPlaceholderPage';
-import { ContentManagementPage } from './content/pages/ContentManagementPage';
-import { InteractionManagementPage } from './interactions/pages/InteractionManagementPage';
-import type { AdminRolePreview } from './interactions/types';
+import type { GlossaryTerm } from './glossary/types';
 import { faLocale } from './i18n/fa';
-import { MediaManagementPage } from './media/pages/MediaManagementPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { ResearchWorkflowPage } from './research-workflow/pages/ResearchWorkflowPage';
-import { SourceManagementPage } from './sources/pages/SourceManagementPage';
-import { TopicManagementPage } from './topics/pages/TopicManagementPage';
+import type { AdminRolePreview } from './interactions/types';
+import type { LearningPath } from './learning/types';
+import {
+  ADMIN_VALID_ROUTES,
+  renderAdminRoute,
+} from './routes/adminRouteRegistry';
+import type { SiteSettingsState } from './site-settings/types';
 import type { AdminRouteId } from './types/admin';
-import { UserManagementPage } from './users/pages/UserManagementPage';
 import {
   canRoleAccessRoute,
   getRestrictedRouteReason,
 } from './users/permissions';
 
-const VALID_ROUTES: ReadonlySet<string> = new Set<AdminRouteId>([
-  'dashboard',
-  'content',
-  'topics',
-  'sources',
-  'media',
-  'banners',
-  'comments',
-  'users',
-  'research_workflow',
-  'settings',
-]);
-
 function readRouteFromHash(): AdminRouteId {
   if (typeof window === 'undefined') return 'dashboard';
   const raw = window.location.hash.replace(/^#\/?/, '').trim();
-  if (VALID_ROUTES.has(raw)) {
+  if (ADMIN_VALID_ROUTES.has(raw)) {
     return raw as AdminRouteId;
   }
   return 'dashboard';
 }
 
-export function AdminApp() {
+export interface AdminAppProps {
+  onOpenPublicSite?: () => void;
+  learningPaths?: LearningPath[];
+  onLearningPathsChange?: (next: LearningPath[]) => void;
+  glossaryTerms?: GlossaryTerm[];
+  onGlossaryTermsChange?: (next: GlossaryTerm[]) => void;
+  siteSettings?: SiteSettingsState;
+  onSiteSettingsChange?: (next: SiteSettingsState) => void;
+  renderSettingsPage?: (activeRole: AdminRolePreview) => ReactNode;
+}
+
+export function AdminApp({
+  onOpenPublicSite,
+  learningPaths,
+  onLearningPathsChange,
+  glossaryTerms,
+  onGlossaryTermsChange,
+  siteSettings,
+  onSiteSettingsChange,
+  renderSettingsPage,
+}: AdminAppProps = {}) {
   const [activeRoute, setActiveRoute] = useState<AdminRouteId>(() =>
     readRouteFromHash(),
   );
@@ -112,6 +116,7 @@ export function AdminApp() {
       activeRoute={isRouteRestricted ? 'dashboard' : activeRoute}
       onSelectRoute={(route) => handleSelectRoute(route)}
       dictionary={roleDictionary}
+      onOpenPublicSite={onOpenPublicSite}
     >
       {activeRole === 'content_manager' && (
         <div
@@ -173,40 +178,24 @@ export function AdminApp() {
             </button>
           </div>
         </section>
-      ) : activeRoute === 'dashboard' ? (
-        <DashboardPage
-          dictionary={roleDictionary}
-          onNavigate={handleSelectRoute}
-        />
-      ) : activeRoute === 'content' ? (
-        <ContentManagementPage />
-      ) : activeRoute === 'topics' ? (
-        <TopicManagementPage />
-      ) : activeRoute === 'sources' ? (
-        <SourceManagementPage />
-      ) : activeRoute === 'media' ? (
-        <MediaManagementPage />
-      ) : activeRoute === 'banners' ? (
-        <BannerManagementPage />
-      ) : activeRoute === 'comments' ? (
-        <InteractionManagementPage
-          activeRole={activeRole}
-          onChangeRole={handleChangeRole}
-        />
-      ) : activeRoute === 'users' ? (
-        <UserManagementPage
-          activeRole={activeRole}
-          onChangeActiveRole={handleChangeRole}
-        />
-      ) : activeRoute === 'research_workflow' ? (
-        <ResearchWorkflowPage />
       ) : (
-        <SectionPlaceholderPage
-          route={activeRoute}
-          contextNote={actionContextNote}
-          onBackToDashboard={() => handleSelectRoute('dashboard')}
-          dictionary={roleDictionary}
-        />
+        renderAdminRoute({
+          activeRoute,
+          activeRole,
+          roleDictionary,
+          actionContextNote,
+          onSelectRoute: handleSelectRoute,
+          onChangeRole: handleChangeRole,
+          learningPaths,
+          onLearningPathsChange,
+          glossaryTerms,
+          onGlossaryTermsChange,
+          siteSettings,
+          onSiteSettingsChange,
+          renderSettingsPage: renderSettingsPage
+            ? () => renderSettingsPage(activeRole)
+            : undefined,
+        })
       )}
     </AdminLayout>
   );

@@ -10,6 +10,7 @@ interface AdminLayoutProps {
   activeRoute: AdminRouteId;
   onSelectRoute: (route: AdminRouteId) => void;
   dictionary: AdminLocaleDictionary;
+  onOpenPublicSite?: () => void;
   children: ReactNode;
 }
 
@@ -18,6 +19,7 @@ export function AdminLayout({
   activeRoute,
   onSelectRoute,
   dictionary,
+  onOpenPublicSite,
   children,
 }: AdminLayoutProps) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -61,7 +63,13 @@ export function AdminLayout({
           sidebarCollapsed={sidebarCollapsed}
           onExpandSidebar={() => setSidebarCollapsed(false)}
           onOpenMobileDrawer={() => setMobileDrawerOpen(true)}
-          onOpenPublicSiteNotice={() => setPublicSiteModalOpen(true)}
+          onOpenPublicSiteNotice={() => {
+            if (onOpenPublicSite) {
+              onOpenPublicSite();
+            } else {
+              setPublicSiteModalOpen(true);
+            }
+          }}
           dictionary={dictionary}
         />
 

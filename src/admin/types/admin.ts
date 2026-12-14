@@ -11,6 +11,8 @@ export type AdminRouteId =
   | 'comments'
   | 'users'
   | 'research_workflow'
+  | 'learning'
+  | 'glossary'
   | 'settings';
 
 export type ContentWorkflowStatus =

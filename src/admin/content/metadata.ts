@@ -1,3 +1,4 @@
+import { SAMPLE_SCIENTIFIC_TOPICS } from '../topics/sampleTopicData';
 import type {
   ContentDepthLevel,
   ContentLanguage,
@@ -155,14 +156,38 @@ export const CONTENT_DEPTH_MAP: Record<ContentDepthLevel, string> = {
   research: 'پژوهشی',
 };
 
-export const SCIENTIFIC_TOPICS: string[] = [
-  'مبانی اعتقادی و انتظار',
-  'معارف قرآنی مهدویت',
-  'تاریخ غیبت و نواب اربعه',
-  'علائم و شرایط ظهور',
-  'عدالت و جامعه مهدوی',
-  'کتاب‌شناسی و منابع مهدویت',
-];
+const LEGACY_PHASE2_TOPIC_BRIDGE: Record<string, string> = {
+  'مبانی اعتقادی و انتظار': 'topic-waiting',
+  'معارف قرآنی مهدویت': 'topic-mahdaviyat',
+  'تاریخ غیبت و نواب اربعه': 'topic-occultation',
+  'علائم و شرایط ظهور': 'topic-signs',
+  'عدالت و جامعه مهدوی': 'topic-global-governance',
+  'کتاب‌شناسی و منابع مهدویت': 'topic-sunni-sources',
+};
+
+const CANONICAL_ACTIVE_TOPIC_TITLES = SAMPLE_SCIENTIFIC_TOPICS.filter(
+  (t) => t.status === 'active',
+).map((t) => t.persianTitle);
+
+/**
+ * Unified scientific topic labels derived from the canonical Phase 5 taxonomy,
+ * preserving backward-compatible Phase 2 sample labels without duplication.
+ */
+export const SCIENTIFIC_TOPICS: string[] = Array.from(
+  new Set([
+    ...CANONICAL_ACTIVE_TOPIC_TITLES,
+    ...Object.keys(LEGACY_PHASE2_TOPIC_BRIDGE),
+  ]),
+);
+
+/** Resolves any Phase 2 content topic label (canonical or legacy bridge) to a stable Phase 5 topic ID. */
+export function resolveCanonicalTopicId(topicLabel: string): string | null {
+  const exact = SAMPLE_SCIENTIFIC_TOPICS.find(
+    (t) => t.persianTitle === topicLabel,
+  );
+  if (exact) return exact.id;
+  return LEGACY_PHASE2_TOPIC_BRIDGE[topicLabel] ?? null;
+}
 
 export const CONTENT_LANGUAGES: ContentLanguage[] = ['فارسی', 'عربی', 'انگلیسی'];
 
