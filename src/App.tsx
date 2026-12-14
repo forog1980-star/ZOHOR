@@ -14,6 +14,18 @@ import {
 
 function ZohorShellRouter() {
   const {
+    banners,
+    setBanners,
+    contents,
+    setContents,
+    topics,
+    setTopics,
+    sources,
+    setSources,
+    comments,
+    setComments,
+    questions,
+    setQuestions,
     learningPaths,
     setLearningPaths,
     glossaryTerms,
@@ -57,6 +69,18 @@ function ZohorShellRouter() {
   return (
     <AdminApp
       onOpenPublicSite={handleOpenPublicSite}
+      banners={banners}
+      onBannersChange={setBanners}
+      contents={contents}
+      onContentsChange={setContents}
+      topics={topics}
+      onTopicsChange={setTopics}
+      sources={sources}
+      onSourcesChange={setSources}
+      comments={comments}
+      onCommentsChange={setComments}
+      questions={questions}
+      onQuestionsChange={setQuestions}
       learningPaths={learningPaths}
       onLearningPathsChange={setLearningPaths}
       glossaryTerms={glossaryTerms}

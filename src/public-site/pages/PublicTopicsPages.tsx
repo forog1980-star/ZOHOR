@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import { ArrowRight, BookOpen, Compass, GraduationCap, Library } from 'lucide-react';
 import { resolveCanonicalTopicId } from '../../admin/content/metadata';
+import {
+  isContentPubliclyVisible,
+  isGlossaryTermPubliclyVisible,
+  isLearningPathPubliclyVisible,
+  isSourcePubliclyVisible,
+  isTopicPubliclyVisible,
+} from '../../shared/publicVisibility';
 import { useZohorDemoStore } from '../../shared/zohorDemoStore';
 
 interface TopicsPagesProps {
@@ -11,7 +18,7 @@ export function PublicTopicsPage({ onNavigateHash }: TopicsPagesProps) {
   const { topics } = useZohorDemoStore();
   const [query, setQuery] = useState('');
 
-  const activeTopics = topics.filter((t) => t.status === 'active');
+  const activeTopics = topics.filter(isTopicPubliclyVisible);
   const roots = activeTopics
     .filter((t) => t.parentId === null)
     .sort((a, b) => a.displayOrder - b.displayOrder);
@@ -124,7 +131,9 @@ export function PublicTopicDetailPage({
 }: TopicsPagesProps & { topicId: string }) {
   const { topics, contents, sources, learningPaths, glossaryTerms } =
     useZohorDemoStore();
-  const topic = topics.find((t) => t.id === topicId);
+  const topic = topics.find(
+    (t) => t.id === topicId && isTopicPubliclyVisible(t),
+  );
 
   if (!topic) {
     return (
@@ -144,22 +153,25 @@ export function PublicTopicDetailPage({
   }
 
   const parentTopic = topic.parentId
-    ? topics.find((t) => t.id === topic.parentId)
+    ? topics.find((t) => t.id === topic.parentId && isTopicPubliclyVisible(t))
     : null;
   const subTopics = topics.filter(
-    (t) => t.parentId === topic.id && t.status === 'active',
+    (t) => t.parentId === topic.id && isTopicPubliclyVisible(t),
   );
   const relatedContents = contents.filter(
     (c) =>
-      resolveCanonicalTopicId(c.topic) === topic.id ||
-      c.topic === topic.persianTitle,
+      isContentPubliclyVisible(c) &&
+      (resolveCanonicalTopicId(c.topic) === topic.id ||
+        c.topic === topic.persianTitle),
   );
-  const relatedSources = sources.filter((s) => s.topicIds.includes(topic.id));
+  const relatedSources = sources.filter(
+    (s) => isSourcePubliclyVisible(s) && s.topicIds.includes(topic.id),
+  );
   const relatedLearning = learningPaths.filter(
-    (lp) => lp.status === 'published_demo' && lp.topicIds.includes(topic.id),
+    (lp) => isLearningPathPubliclyVisible(lp) && lp.topicIds.includes(topic.id),
   );
   const relatedGlossary = glossaryTerms.filter(
-    (g) => g.status === 'published_demo' && g.topicIds.includes(topic.id),
+    (g) => isGlossaryTermPubliclyVisible(g) && g.topicIds.includes(topic.id),
   );
 
   return (
@@ -270,23 +282,29 @@ export function PublicTopicDetailPage({
               <Library className="h-4 w-4 text-zohor-primary" />
               منابع علمی مرتبط ({relatedSources.length})
             </h2>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {relatedSources.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => onNavigateHash(`#site/library/${s.id}`)}
-                  className="rounded-xl border border-zohor-border bg-zohor-surface p-4 text-right hover:border-zohor-primary/50"
-                >
-                  <div className="text-[14px] font-semibold text-zohor-text">
-                    {s.persianTitle}
-                  </div>
-                  <p className="mt-1 text-[12px] text-zohor-secondary line-clamp-2">
-                    {s.shortDescription}
-                  </p>
-                </button>
-              ))}
-            </div>
+            {relatedSources.length === 0 ? (
+              <p className="rounded-xl border border-zohor-border bg-zohor-surface p-4 text-[13px] text-zohor-secondary">
+                برای این موضوع در حال حاضر منبع علمی تأییدشده‌ای برای نمایش عمومی ثبت نشده است.
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {relatedSources.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => onNavigateHash(`#site/library/${s.id}`)}
+                    className="rounded-xl border border-zohor-border bg-zohor-surface p-4 text-right hover:border-zohor-primary/50"
+                  >
+                    <div className="text-[14px] font-semibold text-zohor-text">
+                      {s.persianTitle}
+                    </div>
+                    <p className="mt-1 text-[12px] text-zohor-secondary line-clamp-2">
+                      {s.shortDescription}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            )}
           </section>
         </div>
 

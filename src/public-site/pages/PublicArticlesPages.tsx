@@ -1,4 +1,5 @@
 import { ArrowRight, FileText } from 'lucide-react';
+import { isContentPubliclyVisible } from '../../shared/publicVisibility';
 import { useZohorDemoStore } from '../../shared/zohorDemoStore';
 
 interface ArticlesPagesProps {
@@ -7,7 +8,9 @@ interface ArticlesPagesProps {
 
 export function PublicArticlesPage({ onNavigateHash }: ArticlesPagesProps) {
   const { contents } = useZohorDemoStore();
-  const articles = contents.filter((c) => c.type === 'article');
+  const articles = contents.filter(
+    (c) => isContentPubliclyVisible(c) && c.type === 'article',
+  );
 
   return (
     <div className="space-y-7" data-testid="public-articles-page">
@@ -25,31 +28,45 @@ export function PublicArticlesPage({ onNavigateHash }: ArticlesPagesProps) {
         </p>
       </header>
 
-      <div className="space-y-4">
-        {articles.map((art) => (
-          <article
-            key={art.id}
-            onClick={() => onNavigateHash(`#site/articles/${art.id}`)}
-            className="cursor-pointer rounded-2xl border border-zohor-border bg-zohor-surface p-6 transition-colors hover:border-zohor-primary/50 space-y-2.5"
-          >
-            <div className="flex flex-wrap items-center gap-2 text-[12px] text-zohor-secondary">
-              <span className="font-medium text-zohor-primary">{art.topic}</span>
-              <span>·</span>
-              <span>
-                نویسنده: {art.type === 'article' ? art.payload.author : 'تحریریه'}
-              </span>
-              <span>·</span>
-              <span className="zohor-numerals">{art.updatedAtLabel}</span>
-            </div>
-            <h2 className="text-[18px] font-semibold text-zohor-text">
-              {art.title}
-            </h2>
-            <p className="text-[13.5px] leading-7 text-zohor-secondary">
-              {art.summary}
-            </p>
-          </article>
-        ))}
-      </div>
+      {articles.length === 0 ? (
+        <div
+          data-testid="public-articles-empty"
+          className="rounded-2xl border border-zohor-border bg-zohor-surface p-8 text-center space-y-2"
+        >
+          <p className="text-[14px] font-medium text-zohor-text">
+            در حال حاضر مقاله منتشرشده‌ای برای نمایش عمومی وجود ندارد.
+          </p>
+          <p className="text-[12.5px] text-zohor-secondary">
+            تنها مقالاتی با وضعیت «منتشرشده» در این بخش نمایش داده می‌شوند.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {articles.map((art) => (
+            <article
+              key={art.id}
+              onClick={() => onNavigateHash(`#site/articles/${art.id}`)}
+              className="cursor-pointer rounded-2xl border border-zohor-border bg-zohor-surface p-6 transition-colors hover:border-zohor-primary/50 space-y-2.5"
+            >
+              <div className="flex flex-wrap items-center gap-2 text-[12px] text-zohor-secondary">
+                <span className="font-medium text-zohor-primary">{art.topic}</span>
+                <span>·</span>
+                <span>
+                  نویسنده: {art.type === 'article' ? art.payload.author : 'تحریریه'}
+                </span>
+                <span>·</span>
+                <span className="zohor-numerals">{art.updatedAtLabel}</span>
+              </div>
+              <h2 className="text-[18px] font-semibold text-zohor-text">
+                {art.title}
+              </h2>
+              <p className="text-[13.5px] leading-7 text-zohor-secondary">
+                {art.summary}
+              </p>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -60,7 +77,10 @@ export function PublicArticleDetailPage({
 }: ArticlesPagesProps & { articleId: string }) {
   const { contents } = useZohorDemoStore();
   const article = contents.find(
-    (c) => c.id === articleId && c.type === 'article',
+    (c) =>
+      c.id === articleId &&
+      isContentPubliclyVisible(c) &&
+      c.type === 'article',
   );
 
   if (!article || article.type !== 'article') {

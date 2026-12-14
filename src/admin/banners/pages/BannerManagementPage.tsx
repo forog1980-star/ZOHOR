@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -56,10 +56,28 @@ function toTimestamp(dateStr: string): number {
   return Number.isNaN(ms) ? 0 : ms;
 }
 
-export function BannerManagementPage() {
-  const [banners, setBanners] = useState<BannerItem[]>(() =>
+function compareBannersByDisplayOrder(a: BannerItem, b: BannerItem): number {
+  if (a.displayOrder !== b.displayOrder) {
+    return a.displayOrder - b.displayOrder;
+  }
+  if (a.id === b.id) return 0;
+  return a.id < b.id ? -1 : 1;
+}
+
+export interface BannerManagementPageProps {
+  externalBanners?: BannerItem[];
+  onBannersChange?: Dispatch<SetStateAction<BannerItem[]>>;
+}
+
+export function BannerManagementPage({
+  externalBanners,
+  onBannersChange,
+}: BannerManagementPageProps = {}) {
+  const [localBanners, setLocalBanners] = useState<BannerItem[]>(() =>
     SAMPLE_BANNERS.map((item) => ({ ...item })),
   );
+  const banners = externalBanners ?? localBanners;
+  const setBanners = onBannersChange ?? setLocalBanners;
   const [filters, setFilters] = useState<BannerFilterState>(DEFAULT_FILTERS);
   const [page, setPage] = useState(1);
   const [view, setView] = useState<BannerViewState>({ kind: 'list' });
@@ -77,12 +95,7 @@ export function BannerManagementPage() {
 
   // Ordered sequence for deterministic up/down reordering
   const orderedByDisplay = useMemo(() => {
-    return [...banners].sort((a, b) => {
-      if (a.displayOrder !== b.displayOrder) {
-        return a.displayOrder - b.displayOrder;
-      }
-      return a.id.localeCompare(b.id);
-    });
+    return [...banners].sort(compareBannersByDisplayOrder);
   }, [banners]);
 
   const filteredBanners = useMemo(() => {
@@ -106,9 +119,9 @@ export function BannerManagementPage() {
     return matched.sort((a, b) => {
       switch (filters.sortBy) {
         case 'order_asc':
-          return a.displayOrder - b.displayOrder || a.id.localeCompare(b.id);
+          return compareBannersByDisplayOrder(a, b);
         case 'order_desc':
-          return b.displayOrder - a.displayOrder || b.id.localeCompare(a.id);
+          return -compareBannersByDisplayOrder(a, b);
         case 'start_desc':
           return toTimestamp(b.startAt) - toTimestamp(a.startAt);
         case 'start_asc':
@@ -156,9 +169,7 @@ export function BannerManagementPage() {
 
   const handleMoveOrder = (bannerId: string, direction: 'up' | 'down') => {
     setBanners((prev) => {
-      const sorted = [...prev].sort(
-        (a, b) => a.displayOrder - b.displayOrder || a.id.localeCompare(b.id),
-      );
+      const sorted = [...prev].sort(compareBannersByDisplayOrder);
       const currentIndex = sorted.findIndex((b) => b.id === bannerId);
       if (currentIndex === -1) return prev;
 

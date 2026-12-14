@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import { CheckCircle2, X } from 'lucide-react';
 import { InteractionDetailView } from '../components/InteractionDetailView';
 import { InteractionFilters } from '../components/InteractionFilters';
@@ -35,6 +35,10 @@ import type {
 interface InteractionManagementPageProps {
   activeRole?: AdminRolePreview;
   onChangeRole?: (role: AdminRolePreview) => void;
+  externalComments?: CommentItem[];
+  onCommentsChange?: Dispatch<SetStateAction<CommentItem[]>>;
+  externalQuestions?: QuestionItem[];
+  onQuestionsChange?: Dispatch<SetStateAction<QuestionItem[]>>;
 }
 
 const DEFAULT_COMMENT_FILTERS: CommentFilterState = {
@@ -244,6 +248,10 @@ function buildDialogMeta(action: PendingAction): {
 export function InteractionManagementPage({
   activeRole: controlledRole,
   onChangeRole: controlledOnChangeRole,
+  externalComments,
+  onCommentsChange,
+  externalQuestions,
+  onQuestionsChange,
 }: InteractionManagementPageProps) {
   const [localRole, setLocalRole] = useState<AdminRolePreview>('super_admin');
   const activeRole = controlledRole ?? localRole;
@@ -256,9 +264,15 @@ export function InteractionManagementPage({
   };
 
   const [activeTab, setActiveTab] = useState<InteractionTabId>('comments');
-  const [comments, setComments] = useState<CommentItem[]>(cloneInitialComments);
-  const [questions, setQuestions] =
-    useState<QuestionItem[]>(cloneInitialQuestions);
+  const [localComments, setLocalComments] =
+    useState<CommentItem[]>(cloneInitialComments);
+  const [localQuestions, setLocalQuestions] = useState<QuestionItem[]>(
+    cloneInitialQuestions,
+  );
+  const comments = externalComments ?? localComments;
+  const setComments = onCommentsChange ?? setLocalComments;
+  const questions = externalQuestions ?? localQuestions;
+  const setQuestions = onQuestionsChange ?? setLocalQuestions;
 
   const [commentFilters, setCommentFilters] = useState<CommentFilterState>(
     DEFAULT_COMMENT_FILTERS,

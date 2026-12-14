@@ -3,7 +3,9 @@ import {
   useContext,
   useMemo,
   useState,
+  type Dispatch,
   type ReactNode,
+  type SetStateAction,
 } from 'react';
 import { SAMPLE_BANNERS } from '../admin/banners/sampleBannerData';
 import type { BannerItem } from '../admin/banners/types';
@@ -51,23 +53,43 @@ export interface PublicCommentSubmission {
 
 export interface ZohorDemoStoreValue {
   siteSettings: SiteSettingsState;
-  setSiteSettings: (next: SiteSettingsState) => void;
+  setSiteSettings: Dispatch<SetStateAction<SiteSettingsState>>;
   learningPaths: LearningPath[];
-  setLearningPaths: (next: LearningPath[]) => void;
+  setLearningPaths: Dispatch<SetStateAction<LearningPath[]>>;
   glossaryTerms: GlossaryTerm[];
-  setGlossaryTerms: (next: GlossaryTerm[]) => void;
+  setGlossaryTerms: Dispatch<SetStateAction<GlossaryTerm[]>>;
   banners: BannerItem[];
+  setBanners: Dispatch<SetStateAction<BannerItem[]>>;
   topics: ScientificTopic[];
+  setTopics: Dispatch<SetStateAction<ScientificTopic[]>>;
   contents: ContentItem[];
+  setContents: Dispatch<SetStateAction<ContentItem[]>>;
   sources: ScientificSource[];
+  setSources: Dispatch<SetStateAction<ScientificSource[]>>;
   comments: CommentItem[];
+  setComments: Dispatch<SetStateAction<CommentItem[]>>;
   questions: QuestionItem[];
+  setQuestions: Dispatch<SetStateAction<QuestionItem[]>>;
   claims: ClaimReviewRecord[];
   submitPublicQuestion: (input: PublicQuestionSubmission) => QuestionItem;
   submitPublicComment: (input: PublicCommentSubmission) => CommentItem;
   /** Strictly in-memory session flag (ZERO sessionStorage/localStorage) */
   hasDismissedWelcomeSplash: boolean;
   dismissWelcomeSplash: () => void;
+}
+
+function cloneInitialComments(): CommentItem[] {
+  return SAMPLE_COMMENTS.map((c) => ({
+    ...c,
+    replies: c.replies.map((r) => ({ ...r })),
+  }));
+}
+
+function cloneInitialQuestions(): QuestionItem[] {
+  return SAMPLE_QUESTIONS.map((q) => ({
+    ...q,
+    officialReply: q.officialReply ? { ...q.officialReply } : null,
+  }));
 }
 
 const ZohorDemoStoreContext = createContext<ZohorDemoStoreValue | null>(null);
@@ -82,8 +104,20 @@ export function ZohorDemoStoreProvider({ children }: { children: ReactNode }) {
   const [glossaryTerms, setGlossaryTerms] = useState<GlossaryTerm[]>(
     SAMPLE_GLOSSARY_TERMS,
   );
-  const [comments, setComments] = useState<CommentItem[]>(SAMPLE_COMMENTS);
-  const [questions, setQuestions] = useState<QuestionItem[]>(SAMPLE_QUESTIONS);
+  const [banners, setBanners] = useState<BannerItem[]>(() =>
+    SAMPLE_BANNERS.map((item) => ({ ...item })),
+  );
+  const [topics, setTopics] = useState<ScientificTopic[]>(
+    SAMPLE_SCIENTIFIC_TOPICS,
+  );
+  const [contents, setContents] = useState<ContentItem[]>(SAMPLE_CONTENT_ITEMS);
+  const [sources, setSources] = useState<ScientificSource[]>(
+    SAMPLE_SCIENTIFIC_SOURCES,
+  );
+  const [comments, setComments] = useState<CommentItem[]>(cloneInitialComments);
+  const [questions, setQuestions] = useState<QuestionItem[]>(
+    cloneInitialQuestions,
+  );
   const [hasDismissedWelcomeSplash, setHasDismissedWelcomeSplash] =
     useState<boolean>(false);
 
@@ -95,12 +129,18 @@ export function ZohorDemoStoreProvider({ children }: { children: ReactNode }) {
       setLearningPaths,
       glossaryTerms,
       setGlossaryTerms,
-      banners: SAMPLE_BANNERS,
-      topics: SAMPLE_SCIENTIFIC_TOPICS,
-      contents: SAMPLE_CONTENT_ITEMS,
-      sources: SAMPLE_SCIENTIFIC_SOURCES,
+      banners,
+      setBanners,
+      topics,
+      setTopics,
+      contents,
+      setContents,
+      sources,
+      setSources,
       comments,
+      setComments,
       questions,
+      setQuestions,
       claims: SAMPLE_CLAIM_REVIEWS,
       submitPublicQuestion: (input) => {
         const record: QuestionItem = {
@@ -111,7 +151,7 @@ export function ZohorDemoStoreProvider({ children }: { children: ReactNode }) {
             input.authorDisplayName.trim() || 'کاربر مهمان (نمایشی)',
           submitterType: input.submitterType,
           relatedTopic: input.relatedTopic || 'مبانی مهدویت',
-          createdAt: '۱۴۰۵/۰۹/۲۳ — همینک',
+          createdAt: new Date().toISOString().slice(0, 16),
           moderationStatus: 'pending_review',
           answerStatus: 'unanswered',
           publishStatus: 'unpublished',
@@ -133,7 +173,7 @@ export function ZohorDemoStoreProvider({ children }: { children: ReactNode }) {
           submitterType: input.submitterType,
           relatedContentTitle: input.relatedContentTitle || 'صفحه گفت‌وگوی عمومی',
           relatedTopic: input.relatedTopic || 'مبانی مهدویت',
-          createdAt: '۱۴۰۵/۰۹/۲۳ — همینک',
+          createdAt: new Date().toISOString().slice(0, 16),
           moderationStatus: 'pending_review',
           publishStatus: 'unpublished',
           moderationNote:
@@ -151,6 +191,10 @@ export function ZohorDemoStoreProvider({ children }: { children: ReactNode }) {
       siteSettings,
       learningPaths,
       glossaryTerms,
+      banners,
+      topics,
+      contents,
+      sources,
       comments,
       questions,
       hasDismissedWelcomeSplash,

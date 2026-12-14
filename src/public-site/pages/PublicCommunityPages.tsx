@@ -1,6 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import { Check, MessageSquareText, Scale, Send, ShieldAlert } from 'lucide-react';
 import type { SubmitterType } from '../../admin/interactions/types';
+import {
+  isCommentPubliclyVisible,
+  isCommentReplyPubliclyVisible,
+  isOfficialReplyPubliclyVisible,
+  isQuestionPubliclyVisible,
+  isTopicPubliclyVisible,
+} from '../../shared/publicVisibility';
 import { useZohorDemoStore } from '../../shared/zohorDemoStore';
 import {
   CLAIM_STATUS_LABELS,
@@ -144,14 +151,8 @@ export function PublicDiscussionsPage() {
   const [pendingNotice, setPendingNotice] = useState<string | null>(null);
 
   // Strictly show ONLY approved & published entries publicly!
-  const publishedQuestions = questions.filter(
-    (q) =>
-      q.moderationStatus === 'approved' && q.publishStatus === 'published',
-  );
-  const publishedComments = comments.filter(
-    (c) =>
-      c.moderationStatus === 'approved' && c.publishStatus === 'published',
-  );
+  const publishedQuestions = questions.filter(isQuestionPubliclyVisible);
+  const publishedComments = comments.filter(isCommentPubliclyVisible);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -242,7 +243,7 @@ export function PublicDiscussionsPage() {
                   <p className="text-[13px] leading-7 text-zohor-secondary">
                     {q.body}
                   </p>
-                  {q.officialReply && q.officialReply.status === 'published' && (
+                  {isOfficialReplyPubliclyVisible(q) && q.officialReply && (
                     <div className="rounded-xl border border-zohor-border bg-zohor-cream-subtle/70 p-4 space-y-1.5">
                       <div className="text-[12px] font-semibold text-zohor-primary">
                         پاسخ رسمی تحریریه ZOHOR
@@ -262,24 +263,49 @@ export function PublicDiscussionsPage() {
               دیدگاه‌های تأییدشده خوانندگان ({publishedComments.length})
             </h2>
             <div className="space-y-3" data-testid="public-published-comments">
-              {publishedComments.map((c) => (
-                <article
-                  key={c.id}
-                  className="rounded-xl border border-zohor-border bg-zohor-surface p-4 space-y-2"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-zohor-secondary">
-                    <span className="font-medium text-zohor-text">
-                      {c.authorDisplayName}
-                    </span>
-                    <span>
-                      {c.relatedTopic} · {c.createdAt}
-                    </span>
-                  </div>
-                  <p className="text-[13px] leading-7 text-zohor-text/90">
-                    {c.body}
-                  </p>
-                </article>
-              ))}
+              {publishedComments.map((c) => {
+                const visibleReplies = c.replies.filter(
+                  isCommentReplyPubliclyVisible,
+                );
+                return (
+                  <article
+                    key={c.id}
+                    className="rounded-xl border border-zohor-border bg-zohor-surface p-4 space-y-2.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] text-zohor-secondary">
+                      <span className="font-medium text-zohor-text">
+                        {c.authorDisplayName}
+                      </span>
+                      <span>
+                        {c.relatedTopic} · {c.createdAt}
+                      </span>
+                    </div>
+                    <p className="text-[13px] leading-7 text-zohor-text/90">
+                      {c.body}
+                    </p>
+                    {visibleReplies.length > 0 && (
+                      <div className="space-y-2 border-r-2 border-zohor-border pr-3 pt-1">
+                        {visibleReplies.map((rep) => (
+                          <div
+                            key={rep.id}
+                            className="rounded-lg bg-zohor-bg px-3 py-2 text-[12.5px] space-y-1"
+                          >
+                            <div className="flex items-center justify-between gap-2 text-[11px] text-zohor-secondary">
+                              <span className="font-medium text-zohor-text">
+                                {rep.authorDisplayName}
+                              </span>
+                              <span>{rep.createdAt}</span>
+                            </div>
+                            <p className="leading-6 text-zohor-text/90">
+                              {rep.body}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
             </div>
           </section>
         </div>
@@ -408,7 +434,7 @@ export function PublicDiscussionsPage() {
                 className="h-9 w-full rounded-lg border border-zohor-border bg-zohor-bg px-3 text-[13px]"
               >
                 {topics
-                  .filter((t) => t.status === 'active')
+                  .filter(isTopicPubliclyVisible)
                   .map((t) => (
                     <option key={t.id} value={t.persianTitle}>
                       {t.persianTitle}

@@ -5,6 +5,13 @@ import {
   PERSIAN_ALPHABET_LETTERS,
 } from '../../admin/glossary/metadata';
 import { LEARNING_LEVEL_MAP } from '../../admin/learning/metadata';
+import {
+  isContentPubliclyVisible,
+  isGlossaryTermPubliclyVisible,
+  isLearningPathPubliclyVisible,
+  isSourcePubliclyVisible,
+  isTopicPubliclyVisible,
+} from '../../shared/publicVisibility';
 import { useZohorDemoStore } from '../../shared/zohorDemoStore';
 
 interface PageNavProps {
@@ -16,7 +23,7 @@ export function PublicLearningPage({ onNavigateHash }: PageNavProps) {
   const [levelFilter, setLevelFilter] = useState<string>('all');
 
   const publishedPaths = learningPaths
-    .filter((lp) => lp.status === 'published_demo')
+    .filter(isLearningPathPubliclyVisible)
     .filter((lp) => levelFilter === 'all' || lp.level === levelFilter)
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
@@ -60,7 +67,9 @@ export function PublicLearningPage({ onNavigateHash }: PageNavProps) {
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {publishedPaths.map((lp) => {
-          const linkedTopics = topics.filter((t) => lp.topicIds.includes(t.id));
+          const linkedTopics = topics.filter(
+            (t) => isTopicPubliclyVisible(t) && lp.topicIds.includes(t.id),
+          );
           return (
             <article
               key={lp.id}
@@ -121,7 +130,9 @@ export function PublicLearningDetailPage({
   onNavigateHash,
 }: PageNavProps & { pathId: string }) {
   const { learningPaths, contents, topics } = useZohorDemoStore();
-  const path = learningPaths.find((lp) => lp.id === pathId);
+  const path = learningPaths.find(
+    (lp) => lp.id === pathId && isLearningPathPubliclyVisible(lp),
+  );
 
   if (!path) {
     return (
@@ -140,7 +151,9 @@ export function PublicLearningDetailPage({
     );
   }
 
-  const linkedTopics = topics.filter((t) => path.topicIds.includes(t.id));
+  const linkedTopics = topics.filter(
+    (t) => isTopicPubliclyVisible(t) && path.topicIds.includes(t.id),
+  );
 
   return (
     <div className="mx-auto max-w-4xl space-y-7" data-testid="public-learning-detail-page">
@@ -200,8 +213,9 @@ export function PublicLearningDetailPage({
           {[...path.steps]
             .sort((a, b) => a.order - b.order)
             .map((step) => {
-              const stepContents = contents.filter((c) =>
-                step.contentIds.includes(c.id),
+              const stepContents = contents.filter(
+                (c) =>
+                  isContentPubliclyVisible(c) && step.contentIds.includes(c.id),
               );
               return (
                 <div
@@ -270,7 +284,7 @@ export function PublicGlossaryPage({ onNavigateHash }: PageNavProps) {
   const [selectedLetter, setSelectedLetter] = useState<string>('all');
 
   const publishedTerms = glossaryTerms
-    .filter((t) => t.status === 'published_demo')
+    .filter(isGlossaryTermPubliclyVisible)
     .filter((t) => {
       if (
         selectedLetter !== 'all' &&
@@ -379,7 +393,9 @@ export function PublicGlossaryDetailPage({
   onNavigateHash,
 }: PageNavProps & { termId: string }) {
   const { glossaryTerms, topics, sources } = useZohorDemoStore();
-  const term = glossaryTerms.find((t) => t.id === termId);
+  const term = glossaryTerms.find(
+    (t) => t.id === termId && isGlossaryTermPubliclyVisible(t),
+  );
 
   if (!term) {
     return (
@@ -398,10 +414,15 @@ export function PublicGlossaryDetailPage({
     );
   }
 
-  const linkedTopics = topics.filter((t) => term.topicIds.includes(t.id));
-  const linkedSources = sources.filter((s) => term.sourceIds.includes(s.id));
-  const relatedTerms = glossaryTerms.filter((g) =>
-    term.relatedTermIds.includes(g.id),
+  const linkedTopics = topics.filter(
+    (t) => isTopicPubliclyVisible(t) && term.topicIds.includes(t.id),
+  );
+  const linkedSources = sources.filter(
+    (s) => isSourcePubliclyVisible(s) && term.sourceIds.includes(s.id),
+  );
+  const relatedTerms = glossaryTerms.filter(
+    (g) =>
+      isGlossaryTermPubliclyVisible(g) && term.relatedTermIds.includes(g.id),
   );
 
   return (

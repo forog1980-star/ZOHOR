@@ -6,6 +6,13 @@ import {
   Search,
   ShieldCheck,
 } from 'lucide-react';
+import {
+  isContentPubliclyVisible,
+  isGlossaryTermPubliclyVisible,
+  isLearningPathPubliclyVisible,
+  isSourcePubliclyVisible,
+  isTopicPubliclyVisible,
+} from '../../shared/publicVisibility';
 import { useZohorDemoStore } from '../../shared/zohorDemoStore';
 import { QuranExternalSection } from '../components/QuranExternalSection';
 
@@ -15,7 +22,9 @@ interface PageNavProps {
 
 export function PublicQuranPage({ onNavigateHash }: PageNavProps) {
   const { contents } = useZohorDemoStore();
-  const quranRefs = contents.filter((c) => c.type === 'quran_ref');
+  const quranRefs = contents.filter(
+    (c) => isContentPubliclyVisible(c) && c.type === 'quran_ref',
+  );
 
   return (
     <div className="space-y-7" data-testid="public-quran-page">
@@ -23,32 +32,46 @@ export function PublicQuranPage({ onNavigateHash }: PageNavProps) {
 
       <section className="space-y-4">
         <h2 className="text-[18px] font-semibold text-zohor-text">
-          فهرست ارجاعات قرآنی ثبت‌شده در دانش‌نامه ({quranRefs.length})
+          فهرست ارجاعات قرآنی منتشرشده در دانش‌نامه ({quranRefs.length})
         </h2>
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {quranRefs.map((ref) => (
-            <article
-              key={ref.id}
-              onClick={() => onNavigateHash(`#site/narrations/${ref.id}`)}
-              className="cursor-pointer rounded-2xl border border-zohor-border bg-zohor-surface p-5 hover:border-zohor-primary/50 space-y-2"
-            >
-              <div className="flex items-center justify-between text-[12px] text-zohor-secondary">
-                <span className="font-medium text-zohor-primary">
-                  {ref.type === 'quran_ref'
-                    ? `سوره ${ref.payload.surahName} (${ref.payload.ayahRange})`
-                    : ''}
-                </span>
-                <span>{ref.topic}</span>
-              </div>
-              <h3 className="text-[16px] font-semibold text-zohor-text">
-                {ref.title}
-              </h3>
-              <p className="text-[13px] leading-7 text-zohor-secondary">
-                {ref.summary}
-              </p>
-            </article>
-          ))}
-        </div>
+        {quranRefs.length === 0 ? (
+          <div
+            data-testid="public-quran-empty"
+            className="rounded-2xl border border-zohor-border bg-zohor-surface p-8 text-center space-y-2"
+          >
+            <p className="text-[14px] font-medium text-zohor-text">
+              در حال حاضر ارجاع قرآنی منتشرشده‌ای در این فهرست وجود ندارد.
+            </p>
+            <p className="text-[12.5px] text-zohor-secondary">
+              تنها ارجاعات قرآنی دارای وضعیت «منتشرشده» در سایت عمومی نمایش داده می‌شوند.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {quranRefs.map((ref) => (
+              <article
+                key={ref.id}
+                onClick={() => onNavigateHash(`#site/narrations/${ref.id}`)}
+                className="cursor-pointer rounded-2xl border border-zohor-border bg-zohor-surface p-5 hover:border-zohor-primary/50 space-y-2"
+              >
+                <div className="flex items-center justify-between text-[12px] text-zohor-secondary">
+                  <span className="font-medium text-zohor-primary">
+                    {ref.type === 'quran_ref'
+                      ? `سوره ${ref.payload.surahName} (${ref.payload.ayahRange})`
+                      : ''}
+                  </span>
+                  <span>{ref.topic}</span>
+                </div>
+                <h3 className="text-[16px] font-semibold text-zohor-text">
+                  {ref.title}
+                </h3>
+                <p className="text-[13px] leading-7 text-zohor-secondary">
+                  {ref.summary}
+                </p>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
     </div>
   );
@@ -143,10 +166,13 @@ export function PublicSearchPage({
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
 
   const allEntries = useMemo<SearchResultEntry[]>(() => {
-    const topicTitleById = new Map(topics.map((t) => [t.id, t.persianTitle]));
+    const activeTopics = topics.filter(isTopicPubliclyVisible);
+    const topicTitleById = new Map(
+      activeTopics.map((t) => [t.id, t.persianTitle]),
+    );
     const list: SearchResultEntry[] = [];
 
-    for (const t of topics.filter((x) => x.status === 'active')) {
+    for (const t of activeTopics) {
       list.push({
         id: `t-${t.id}`,
         category: 'موضوعات علمی',
@@ -157,7 +183,7 @@ export function PublicSearchPage({
       });
     }
 
-    for (const c of contents) {
+    for (const c of contents.filter(isContentPubliclyVisible)) {
       if (c.type === 'quran_ref' || c.type === 'hadith') {
         list.push({
           id: `c-${c.id}`,
@@ -188,7 +214,7 @@ export function PublicSearchPage({
       }
     }
 
-    for (const s of sources.filter((x) => x.verificationStatus !== 'archived')) {
+    for (const s of sources.filter(isSourcePubliclyVisible)) {
       list.push({
         id: `s-${s.id}`,
         category: 'کتابخانه منابع',
@@ -200,7 +226,7 @@ export function PublicSearchPage({
       });
     }
 
-    for (const g of glossaryTerms.filter((x) => x.status === 'published_demo')) {
+    for (const g of glossaryTerms.filter(isGlossaryTermPubliclyVisible)) {
       list.push({
         id: `g-${g.id}`,
         category: 'واژه‌نامه تخصصی',
@@ -212,7 +238,7 @@ export function PublicSearchPage({
       });
     }
 
-    for (const lp of learningPaths.filter((x) => x.status === 'published_demo')) {
+    for (const lp of learningPaths.filter(isLearningPathPubliclyVisible)) {
       list.push({
         id: `lp-${lp.id}`,
         category: 'مسیرهای یادگیری',

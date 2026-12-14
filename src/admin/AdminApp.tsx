@@ -1,15 +1,30 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useState,
+  type Dispatch,
+  type ReactNode,
+  type SetStateAction,
+} from 'react';
 import { ShieldAlert } from 'lucide-react';
+import type { BannerItem } from './banners/types';
 import { AdminLayout } from './components/AdminLayout';
+import type { ContentItem } from './content/types';
 import type { GlossaryTerm } from './glossary/types';
 import { faLocale } from './i18n/fa';
-import type { AdminRolePreview } from './interactions/types';
+import type {
+  AdminRolePreview,
+  CommentItem,
+  QuestionItem,
+} from './interactions/types';
 import type { LearningPath } from './learning/types';
 import {
   ADMIN_VALID_ROUTES,
   renderAdminRoute,
 } from './routes/adminRouteRegistry';
 import type { SiteSettingsState } from './site-settings/types';
+import type { ScientificSource } from './sources/types';
+import type { ScientificTopic } from './topics/types';
 import type { AdminRouteId } from './types/admin';
 import {
   canRoleAccessRoute,
@@ -27,6 +42,18 @@ function readRouteFromHash(): AdminRouteId {
 
 export interface AdminAppProps {
   onOpenPublicSite?: () => void;
+  banners?: BannerItem[];
+  onBannersChange?: Dispatch<SetStateAction<BannerItem[]>>;
+  contents?: ContentItem[];
+  onContentsChange?: Dispatch<SetStateAction<ContentItem[]>>;
+  topics?: ScientificTopic[];
+  onTopicsChange?: Dispatch<SetStateAction<ScientificTopic[]>>;
+  sources?: ScientificSource[];
+  onSourcesChange?: Dispatch<SetStateAction<ScientificSource[]>>;
+  comments?: CommentItem[];
+  onCommentsChange?: Dispatch<SetStateAction<CommentItem[]>>;
+  questions?: QuestionItem[];
+  onQuestionsChange?: Dispatch<SetStateAction<QuestionItem[]>>;
   learningPaths?: LearningPath[];
   onLearningPathsChange?: (next: LearningPath[]) => void;
   glossaryTerms?: GlossaryTerm[];
@@ -38,6 +65,18 @@ export interface AdminAppProps {
 
 export function AdminApp({
   onOpenPublicSite,
+  banners,
+  onBannersChange,
+  contents,
+  onContentsChange,
+  topics,
+  onTopicsChange,
+  sources,
+  onSourcesChange,
+  comments,
+  onCommentsChange,
+  questions,
+  onQuestionsChange,
   learningPaths,
   onLearningPathsChange,
   glossaryTerms,
@@ -186,6 +225,18 @@ export function AdminApp({
           actionContextNote,
           onSelectRoute: handleSelectRoute,
           onChangeRole: handleChangeRole,
+          banners,
+          onBannersChange,
+          contents,
+          onContentsChange,
+          topics,
+          onTopicsChange,
+          sources,
+          onSourcesChange,
+          comments,
+          onCommentsChange,
+          questions,
+          onQuestionsChange,
           learningPaths,
           onLearningPathsChange,
           glossaryTerms,

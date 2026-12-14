@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, BookMarked, ExternalLink } from 'lucide-react';
+import { isContentPubliclyVisible } from '../../shared/publicVisibility';
 import { useZohorDemoStore } from '../../shared/zohorDemoStore';
 import { QuranExternalSection } from '../components/QuranExternalSection';
 
@@ -13,6 +14,7 @@ export function PublicNarrationsPage({ onNavigateHash }: NarrationsPagesProps) {
 
   const items = contents.filter(
     (c) =>
+      isContentPubliclyVisible(c) &&
       (c.type === 'quran_ref' || c.type === 'hadith') &&
       (filter === 'all' || c.type === filter),
   );
@@ -58,40 +60,54 @@ export function PublicNarrationsPage({ onNavigateHash }: NarrationsPagesProps) {
 
       <QuranExternalSection compact />
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {items.map((item) => (
-          <article
-            key={item.id}
-            onClick={() => onNavigateHash(`#site/narrations/${item.id}`)}
-            className="cursor-pointer rounded-2xl border border-zohor-border bg-zohor-surface p-5 transition-colors hover:border-zohor-primary/50 space-y-3"
-          >
-            <div className="flex items-center justify-between text-[11.5px] text-zohor-secondary">
-              <span className="font-medium text-zohor-primary">
-                {item.type === 'quran_ref' ? 'ارجاع قرآنی' : 'روایت مستند'}
-              </span>
-              <span>{item.topic}</span>
-            </div>
-            <h2 className="text-[16px] font-semibold leading-snug text-zohor-text">
-              {item.title}
-            </h2>
-            <p className="text-[13px] leading-7 text-zohor-secondary">
-              {item.summary}
-            </p>
-            <div className="flex items-center justify-between border-t border-zohor-border/70 pt-3 text-[12px] text-zohor-secondary">
-              <span>
-                {item.type === 'hadith'
-                  ? `${item.payload.bookName} — ${item.payload.authorName}`
-                  : item.type === 'quran_ref'
-                    ? `سوره ${item.payload.surahName} (${item.payload.ayahRange})`
-                    : ''}
-              </span>
-              <span className="font-medium text-zohor-primary">
-                جزئیات سند و منبع ←
-              </span>
-            </div>
-          </article>
-        ))}
-      </div>
+      {items.length === 0 ? (
+        <div
+          data-testid="public-narrations-empty"
+          className="rounded-2xl border border-zohor-border bg-zohor-surface p-8 text-center space-y-2"
+        >
+          <p className="text-[14px] font-medium text-zohor-text">
+            در حال حاضر آیه یا روایت منتشرشده‌ای در این دسته وجود ندارد.
+          </p>
+          <p className="text-[12.5px] text-zohor-secondary">
+            تنها رکوردهایی با وضعیت «منتشرشده» پس از تأیید تحریریه در نمای عمومی نمایش داده می‌شوند.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {items.map((item) => (
+            <article
+              key={item.id}
+              onClick={() => onNavigateHash(`#site/narrations/${item.id}`)}
+              className="cursor-pointer rounded-2xl border border-zohor-border bg-zohor-surface p-5 transition-colors hover:border-zohor-primary/50 space-y-3"
+            >
+              <div className="flex items-center justify-between text-[11.5px] text-zohor-secondary">
+                <span className="font-medium text-zohor-primary">
+                  {item.type === 'quran_ref' ? 'ارجاع قرآنی' : 'روایت مستند'}
+                </span>
+                <span>{item.topic}</span>
+              </div>
+              <h2 className="text-[16px] font-semibold leading-snug text-zohor-text">
+                {item.title}
+              </h2>
+              <p className="text-[13px] leading-7 text-zohor-secondary">
+                {item.summary}
+              </p>
+              <div className="flex items-center justify-between border-t border-zohor-border/70 pt-3 text-[12px] text-zohor-secondary">
+                <span>
+                  {item.type === 'hadith'
+                    ? `${item.payload.bookName} — ${item.payload.authorName}`
+                    : item.type === 'quran_ref'
+                      ? `سوره ${item.payload.surahName} (${item.payload.ayahRange})`
+                      : ''}
+                </span>
+                <span className="font-medium text-zohor-primary">
+                  جزئیات سند و منبع ←
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -102,7 +118,10 @@ export function PublicNarrationDetailPage({
 }: NarrationsPagesProps & { itemId: string }) {
   const { contents } = useZohorDemoStore();
   const item = contents.find(
-    (c) => c.id === itemId && (c.type === 'quran_ref' || c.type === 'hadith'),
+    (c) =>
+      c.id === itemId &&
+      isContentPubliclyVisible(c) &&
+      (c.type === 'quran_ref' || c.type === 'hadith'),
   );
 
   if (!item) {
@@ -125,6 +144,7 @@ export function PublicNarrationDetailPage({
   const related = contents.filter(
     (c) =>
       c.id !== item.id &&
+      isContentPubliclyVisible(c) &&
       (c.type === 'quran_ref' || c.type === 'hadith') &&
       c.topic === item.topic,
   );

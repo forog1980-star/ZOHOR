@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import { CheckCircle2, Info, Plus, X } from 'lucide-react';
 import { formatPersianNumber } from '../../i18n/fa';
 import {
@@ -54,8 +54,20 @@ const INITIAL_EXPANDED_IDS = [
   'topic-occultation',
 ];
 
-export function TopicManagementPage() {
-  const [topics, setTopics] = useState<ScientificTopic[]>(SAMPLE_SCIENTIFIC_TOPICS);
+export interface TopicManagementPageProps {
+  externalTopics?: ScientificTopic[];
+  onTopicsChange?: Dispatch<SetStateAction<ScientificTopic[]>>;
+}
+
+export function TopicManagementPage({
+  externalTopics,
+  onTopicsChange,
+}: TopicManagementPageProps = {}) {
+  const [localTopics, setLocalTopics] = useState<ScientificTopic[]>(
+    SAMPLE_SCIENTIFIC_TOPICS,
+  );
+  const topics = externalTopics ?? localTopics;
+  const setTopics = onTopicsChange ?? setLocalTopics;
   const [relatedContent] = useState(SAMPLE_TOPIC_RELATED_CONTENT);
   const [filters, setFilters] = useState<TopicFilterState>(INITIAL_FILTERS);
   const [selectedTopicId, setSelectedTopicId] = useState<string | null>(

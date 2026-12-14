@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import { CheckCircle2, Plus, X } from 'lucide-react';
 import { ContentDetailView } from '../components/ContentDetailView';
 import { ContentFilters } from '../components/ContentFilters';
@@ -30,8 +30,19 @@ const INITIAL_FILTERS: ContentFilterState = {
 
 const PAGE_SIZE = 6;
 
-export function ContentManagementPage() {
-  const [items, setItems] = useState<ContentItem[]>(SAMPLE_CONTENT_ITEMS);
+export interface ContentManagementPageProps {
+  externalItems?: ContentItem[];
+  onItemsChange?: Dispatch<SetStateAction<ContentItem[]>>;
+}
+
+export function ContentManagementPage({
+  externalItems,
+  onItemsChange,
+}: ContentManagementPageProps = {}) {
+  const [localItems, setLocalItems] =
+    useState<ContentItem[]>(SAMPLE_CONTENT_ITEMS);
+  const items = externalItems ?? localItems;
+  const setItems = onItemsChange ?? setLocalItems;
   const [filters, setFilters] = useState<ContentFilterState>(INITIAL_FILTERS);
   const [currentPage, setCurrentPage] = useState(1);
   const [viewMode, setViewMode] = useState<ContentViewMode>({ kind: 'list' });

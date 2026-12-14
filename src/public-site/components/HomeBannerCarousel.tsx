@@ -1,26 +1,32 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
-import { computeBannerDisplayStatus } from '../../admin/banners/metadata';
 import type { BannerItem } from '../../admin/banners/types';
+import { isBannerPubliclyVisible } from '../../shared/publicVisibility';
 
 interface HomeBannerCarouselProps {
   banners: BannerItem[];
   onNavigateHash: (hash: string) => void;
 }
 
+function compareBannersByDisplayOrder(a: BannerItem, b: BannerItem): number {
+  if (a.displayOrder !== b.displayOrder) {
+    return a.displayOrder - b.displayOrder;
+  }
+  if (a.id === b.id) return 0;
+  return a.id < b.id ? -1 : 1;
+}
+
 export function HomeBannerCarousel({
   banners,
   onNavigateHash,
 }: HomeBannerCarouselProps) {
-  const activeBanners = useMemo(() => {
-    const active = banners
-      .filter((b) => computeBannerDisplayStatus(b) === 'active')
-      .sort((a, b) => a.displayOrder - b.displayOrder);
-    if (active.length > 0) return active;
-    return banners
-      .filter((b) => b.adminState === 'enabled')
-      .sort((a, b) => a.displayOrder - b.displayOrder);
-  }, [banners]);
+  const activeBanners = useMemo(
+    () =>
+      banners
+        .filter(isBannerPubliclyVisible)
+        .sort(compareBannersByDisplayOrder),
+    [banners],
+  );
 
   const [activeIndex, setActiveIndex] = useState(0);
 

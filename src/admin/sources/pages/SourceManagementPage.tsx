@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type Dispatch, type SetStateAction } from 'react';
 import { CheckCircle2, Info, Plus, X } from 'lucide-react';
 import { formatPersianNumber } from '../../i18n/fa';
 import {
@@ -49,10 +49,20 @@ const INITIAL_FILTERS: SourceFilterState = {
 
 const PAGE_SIZE = 6;
 
-export function SourceManagementPage() {
-  const [sources, setSources] = useState<ScientificSource[]>(
+export interface SourceManagementPageProps {
+  externalSources?: ScientificSource[];
+  onSourcesChange?: Dispatch<SetStateAction<ScientificSource[]>>;
+}
+
+export function SourceManagementPage({
+  externalSources,
+  onSourcesChange,
+}: SourceManagementPageProps = {}) {
+  const [localSources, setLocalSources] = useState<ScientificSource[]>(
     SAMPLE_SCIENTIFIC_SOURCES,
   );
+  const sources = externalSources ?? localSources;
+  const setSources = onSourcesChange ?? setLocalSources;
   const [filters, setFilters] = useState<SourceFilterState>(INITIAL_FILTERS);
   const [currentPage, setCurrentPage] = useState(1);
   const [viewMode, setViewMode] = useState<SourceViewMode>({ kind: 'list' });

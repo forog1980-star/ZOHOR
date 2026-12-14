@@ -6,6 +6,11 @@ import {
   SOURCE_TYPES,
   SOURCE_VERIFICATION_MAP,
 } from '../../admin/sources/metadata';
+import {
+  isContentPubliclyVisible,
+  isSourcePubliclyVisible,
+  isTopicPubliclyVisible,
+} from '../../shared/publicVisibility';
 import { useZohorDemoStore } from '../../shared/zohorDemoStore';
 
 interface PageNavProps {
@@ -14,7 +19,9 @@ interface PageNavProps {
 
 export function PublicLecturesPage({ onNavigateHash }: PageNavProps) {
   const { contents } = useZohorDemoStore();
-  const lectures = contents.filter((c) => c.type === 'lecture');
+  const lectures = contents.filter(
+    (c) => isContentPubliclyVisible(c) && c.type === 'lecture',
+  );
 
   return (
     <div className="space-y-7" data-testid="public-lectures-page">
@@ -32,34 +39,48 @@ export function PublicLecturesPage({ onNavigateHash }: PageNavProps) {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {lectures.map((lec) => (
-          <article
-            key={lec.id}
-            onClick={() => onNavigateHash(`#site/lectures/${lec.id}`)}
-            className="cursor-pointer rounded-2xl border border-zohor-border bg-zohor-surface p-5 transition-colors hover:border-zohor-primary/50 space-y-3"
-          >
-            <div className="flex items-center justify-between text-[11.5px] text-zohor-secondary">
-              <span className="font-medium text-zohor-primary">
-                {lec.type === 'lecture' ? lec.payload.mediaType : 'سخنرانی'}
-              </span>
-              <span>{lec.topic}</span>
-            </div>
-            <h2 className="text-[16.5px] font-semibold text-zohor-text">
-              {lec.title}
-            </h2>
-            <p className="text-[13px] leading-7 text-zohor-secondary">
-              {lec.summary}
-            </p>
-            {lec.type === 'lecture' && (
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zohor-border/70 pt-3 text-[12px] text-zohor-secondary">
-                <span>سخنران: {lec.payload.speakerName}</span>
-                <span className="zohor-numerals">مدت: {lec.payload.duration}</span>
+      {lectures.length === 0 ? (
+        <div
+          data-testid="public-lectures-empty"
+          className="rounded-2xl border border-zohor-border bg-zohor-surface p-8 text-center space-y-2"
+        >
+          <p className="text-[14px] font-medium text-zohor-text">
+            در حال حاضر سخنرانی یا اثر صوتی و تصویری منتشرشده‌ای وجود ندارد.
+          </p>
+          <p className="text-[12.5px] text-zohor-secondary">
+            تنها آثاری با وضعیت «منتشرشده» پس از تأیید تحریریه در این بخش نمایش داده می‌شوند.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {lectures.map((lec) => (
+            <article
+              key={lec.id}
+              onClick={() => onNavigateHash(`#site/lectures/${lec.id}`)}
+              className="cursor-pointer rounded-2xl border border-zohor-border bg-zohor-surface p-5 transition-colors hover:border-zohor-primary/50 space-y-3"
+            >
+              <div className="flex items-center justify-between text-[11.5px] text-zohor-secondary">
+                <span className="font-medium text-zohor-primary">
+                  {lec.type === 'lecture' ? lec.payload.mediaType : 'سخنرانی'}
+                </span>
+                <span>{lec.topic}</span>
               </div>
-            )}
-          </article>
-        ))}
-      </div>
+              <h2 className="text-[16.5px] font-semibold text-zohor-text">
+                {lec.title}
+              </h2>
+              <p className="text-[13px] leading-7 text-zohor-secondary">
+                {lec.summary}
+              </p>
+              {lec.type === 'lecture' && (
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zohor-border/70 pt-3 text-[12px] text-zohor-secondary">
+                  <span>سخنران: {lec.payload.speakerName}</span>
+                  <span className="zohor-numerals">مدت: {lec.payload.duration}</span>
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -70,7 +91,10 @@ export function PublicLectureDetailPage({
 }: PageNavProps & { lectureId: string }) {
   const { contents } = useZohorDemoStore();
   const lecture = contents.find(
-    (c) => c.id === lectureId && c.type === 'lecture',
+    (c) =>
+      c.id === lectureId &&
+      isContentPubliclyVisible(c) &&
+      c.type === 'lecture',
   );
 
   if (!lecture || lecture.type !== 'lecture') {
@@ -172,7 +196,7 @@ export function PublicLibraryPage({ onNavigateHash }: PageNavProps) {
   const [typeFilter, setTypeFilter] = useState<string>('all');
 
   const visibleSources = sources.filter((s) => {
-    if (s.verificationStatus === 'archived') return false;
+    if (!isSourcePubliclyVisible(s)) return false;
     if (typeFilter !== 'all' && s.type !== typeFilter) return false;
     const q = query.trim().toLowerCase();
     if (!q) return true;
@@ -221,36 +245,50 @@ export function PublicLibraryPage({ onNavigateHash }: PageNavProps) {
         </div>
       </header>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {visibleSources.map((src) => (
-          <article
-            key={src.id}
-            onClick={() => onNavigateHash(`#site/library/${src.id}`)}
-            className="cursor-pointer rounded-2xl border border-zohor-border bg-zohor-surface p-5 transition-colors hover:border-zohor-primary/50 flex flex-col justify-between gap-4"
-          >
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-[11.5px] text-zohor-secondary">
-                <span className="font-medium text-zohor-primary">
-                  {SOURCE_TYPE_MAP[src.type].label}
-                </span>
-                <span>{src.language}</span>
+      {visibleSources.length === 0 ? (
+        <div
+          data-testid="public-library-empty"
+          className="rounded-2xl border border-zohor-border bg-zohor-surface p-8 text-center space-y-2"
+        >
+          <p className="text-[14px] font-medium text-zohor-text">
+            منبع علمی تأییدشده‌ای مطابق جست‌وجوی فعلی یافت نشد.
+          </p>
+          <p className="text-[12.5px] text-zohor-secondary">
+            تنها منابع دارای وضعیت «تأییدشده برای استفاده» در کتابخانه عمومی نمایش داده می‌شوند.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {visibleSources.map((src) => (
+            <article
+              key={src.id}
+              onClick={() => onNavigateHash(`#site/library/${src.id}`)}
+              className="cursor-pointer rounded-2xl border border-zohor-border bg-zohor-surface p-5 transition-colors hover:border-zohor-primary/50 flex flex-col justify-between gap-4"
+            >
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-[11.5px] text-zohor-secondary">
+                  <span className="font-medium text-zohor-primary">
+                    {SOURCE_TYPE_MAP[src.type].label}
+                  </span>
+                  <span>{src.language}</span>
+                </div>
+                <h2 className="text-[15.5px] font-semibold leading-snug text-zohor-text">
+                  {src.persianTitle}
+                </h2>
+                <p className="text-[12.5px] leading-6 text-zohor-secondary line-clamp-3">
+                  {src.shortDescription}
+                </p>
               </div>
-              <h2 className="text-[15.5px] font-semibold leading-snug text-zohor-text">
-                {src.persianTitle}
-              </h2>
-              <p className="text-[12.5px] leading-6 text-zohor-secondary line-clamp-3">
-                {src.shortDescription}
-              </p>
-            </div>
-            <div className="flex items-center justify-between border-t border-zohor-border/70 pt-3 text-[11.5px] text-zohor-secondary">
-              <span>{RIGHTS_LICENSE_MAP[src.rights.usagePermissionStatus].label}</span>
-              <span className="font-medium text-zohor-primary">
-                مشخصات کامل ←
-              </span>
-            </div>
-          </article>
-        ))}
-      </div>
+              <div className="flex items-center justify-between border-t border-zohor-border/70 pt-3 text-[11.5px] text-zohor-secondary">
+                <span>{RIGHTS_LICENSE_MAP[src.rights.usagePermissionStatus].label}</span>
+                <span className="font-medium text-zohor-primary">
+                  مشخصات کامل ←
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -260,7 +298,9 @@ export function PublicSourceDetailPage({
   onNavigateHash,
 }: PageNavProps & { sourceId: string }) {
   const { sources, topics } = useZohorDemoStore();
-  const source = sources.find((s) => s.id === sourceId);
+  const source = sources.find(
+    (s) => s.id === sourceId && isSourcePubliclyVisible(s),
+  );
 
   if (!source) {
     return (
@@ -279,7 +319,9 @@ export function PublicSourceDetailPage({
     );
   }
 
-  const linkedTopics = topics.filter((t) => source.topicIds.includes(t.id));
+  const linkedTopics = topics.filter(
+    (t) => isTopicPubliclyVisible(t) && source.topicIds.includes(t.id),
+  );
   const externalUrl =
     source.articleDetails?.url ||
     source.webDetails?.url ||
